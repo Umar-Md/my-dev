@@ -115,6 +115,6 @@ This starter does not implement login or backend/database infrastructure. Person
 
 Run locally for private personal use. For remote deployment, keep it behind authenticated/private access (a private VPN, authenticated gateway, or hosting access protection). A private GitHub repository does not itself make a deployed website private. The app uses no-index metadata, which is not security.
 
-For Vercel, use the Next.js framework preset and normal package scripts. For an actual personal deployment, first verify access protection and provider plan/terms. For Cloudflare, check its current Next.js runtime/adapter compatibility before deploying. No production deployment is included. The local npm scripts bind to 127.0.0.1; a container or VPS deployment may need an explicitly configured listener behind private access protection.
+The repository includes a GitHub Pages workflow at `.github/workflows/deploy.yml`; it builds a static export when changes are pushed to `main`. In **Settings → Pages**, set the source to **GitHub Actions**. The resulting Pages site is publicly accessible, so do not deploy sensitive information. For Vercel, use the Next.js framework preset and normal package scripts. For Cloudflare, check its current Next.js runtime/adapter compatibility before deploying. The local npm scripts bind to 127.0.0.1; a container or VPS deployment may need an explicitly configured listener behind private access protection.
 
 See [architecture](docs/ARCHITECTURE.md), [adding pages and resources](docs/ADDING_PAGES.md), and [debugging](docs/DEBUGGING.md).
