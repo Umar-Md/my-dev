@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 247 248 251;
+  --surface: 255 255 255;
+  --subtle: 240 242 247;
+  --line: 225 229 237;
+  --ink: 25 34 54;
+  --muted: 98 112 136;
+  --accent: 79 70 229;
+  color-scheme: light;
+}
+.dark {
+  --background: 12 16 27;
+  --surface: 20 26 40;
+  --subtle: 28 35 51;
+  --line: 43 53 72;
+  --ink: 232 238 250;
+  --muted: 157 170 191;
+  --accent: 139 130 255;
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-background text-ink antialiased;
+}
+::selection {
+  @apply bg-accent/20 text-ink;
+}
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-panel;
+  }
+  .control {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15;
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn border-transparent bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-muted;
+  }
+}
